@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c18" />
+  <meta name="description" content="Bproo Team — l’espace de travail simple et chaleureux pour faire avancer les idées." />
+  <title>Bproo Team — Messagerie d’équipe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238B5CF6'/%3E%3Cpath d='M20 16h14c8 0 13 4 13 11 0 4-2 7-5 9 4 2 6 5 6 10 0 8-5 12-14 12H20V16zm10 8v9h5c3 0 5-2 5-5s-2-4-5-4h-5zm0 17v9h6c3 0 5-2 5-5s-2-4-5-4h-6z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#messages-scroll">Aller aux messages</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M10 3 8 21M16 3l-2 18M4 9h16M3 15h16" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8 10h8M8 14h5" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z" /></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7H21" /></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.7 9a2.5 2.5 0 1 1 3.8 2.2c-1 .6-1.5 1.1-1.5 2.3M12 17.2v.1" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" /></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21 11.5-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.9-2.8l8.3-8.3" /></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.1M15 9.5h.1" /></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a2.5 2.5 0 0 0 5 0v-1a9 9 0 1 0-3.7 7.3" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-4.1-7.5L2 9.4 21 3Z" /><path d="M9.5 13.5 21 3" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5" /><path d="M4 12h10a6 6 0 0 1 6 6v1" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 20h16" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" /><path d="M14 3v6h6" /></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.5" /><path d="m21 15-5-5L5 20" /></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" /><path d="M14 3v6h6M8 13h8M8 17h8M11 13v4" /></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1" /><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.2a5 5 0 0 1 3.5 4.8" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" /></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" /></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 20h16" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.1" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" /></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" /><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" /></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6Z" /></symbol>
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="rail" aria-label="Navigation principale">
+      <div class="rail-brand" aria-label="Bproo Team">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Logo Bproo">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A78BFA" />
+              <stop offset="1" stop-color="#6D28D9" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="url(#brandGradient)" />
+          <path d="M20 16h14c8 0 13 4 13 11 0 4-2 7-5 9 4 2 6 5 6 10 0 8-5 12-14 12H20V16zm10 8v9h5c3 0 5-2 5-5s-2-4-5-4h-5zm0 17v9h6c3 0 5-2 5-5s-2-4-5-4h-6z" fill="white" />
+          <circle cx="49" cy="15" r="4" fill="#DDD6FE" />
+        </svg>
+      </div>
+
+      <nav class="rail-nav" aria-label="Vues de l’espace">
+        <button class="rail-btn is-active" data-rail="chat" aria-label="Messagerie" data-tooltip="Messagerie">
+          <svg class="icon"><use href="#i-messages"></use></svg>
+          <span class="rail-indicator"></span>
+        </button>
+        <button class="rail-btn" data-rail="files" aria-label="Fichiers" data-tooltip="Fichiers">
+          <svg class="icon"><use href="#i-folder"></use></svg>
+        </button>
+        <button class="rail-btn" id="activity-button" aria-label="Activité" data-tooltip="Activité">
+          <svg class="icon"><use href="#i-activity"></use></svg>
+          <span class="rail-badge" id="activity-badge">3</span>
+        </button>
+      </nav>
+
+      <div class="rail-bottom">
+        <button class="rail-btn rail-help" id="help-button" aria-label="Aide" data-tooltip="Aide et raccourcis">
+          <svg class="icon"><use href="#i-help"></use></svg>
+        </button>
+        <button class="rail-user" id="rail-user" aria-label="Profil de Nora Lefèvre">
+          <span class="avatar avatar-nora" id="rail-avatar">NL</span>
+          <span class="presence-dot online"></span>
+        </button>
+      </div>
+    </aside>
+
+    <aside class="sidebar" id="sidebar" aria-label="Canaux et messages directs">
+      <header class="workspace-header">
+        <div class="workspace-copy">
+          <div class="eyebrow">Espace de travail</div>
+          <div class="workspace-name">Bproo <span>Team</span></div>
+          <div class="workspace-plan"><span class="status-dot"></span>Bproo Studio <span class="dot-sep">·</span> Plan Studio</div>
+        </div>
+        <button class="icon-btn subtle" id="workspace-menu" aria-label="Menu de l’espace">
+          <svg class="icon"><use href="#i-chevron"></use></svg>
+        </button>
+        <button class="icon-btn subtle sidebar-close" id="sidebar-close" aria-label="Fermer la navigation">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+
+      <div class="sidebar-actions">
+        <button class="search-trigger" id="open-search" aria-label="Rechercher dans Bproo Team">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <span>Rechercher</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="compose-trigger" id="new-message-button" aria-label="Nouveau message">
+          <svg class="icon"><use href="#i-edit"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section class="sidebar-section" aria-labelledby="channels-heading">
+          <div class="section-heading">
+            <h2 id="channels-heading">Canaux</h2>
+            <button class="section-add" id="add-channel" aria-label="Créer un canal">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <div class="nav-list" id="channel-list"></div>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="dms-heading">
+          <div class="section-heading">
+            <h2 id="dms-heading">Messages directs</h2>
+            <button class="section-add" id="add-dm" aria-label="Nouvelle conversation">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <div class="nav-list dm-list" id="dm-list"></div>
+        </section>
+
+        <button class="invite-card" id="invite-button">
+          <span class="invite-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+          <span><strong>Inviter un coéquipier</strong><small>Faire grandir l’équipe</small></span>
+          <svg class="icon invite-arrow"><use href="#i-plus"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-user" id="sidebar-user" aria-label="Compte courant"></div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <main class="main" id="main">
+      <section class="chat-view" id="chat-view" aria-label="Conversation">
+        <header class="channel-header" id="channel-header"></header>
+        <nav class="subnav" aria-label="Sections de la conversation">
+          <button class="subnav-tab is-active" data-tab="chat">
+            <span>Messages</span>
+          </button>
+          <button class="subnav-tab" data-tab="files" id="channel-files-tab">
+            <span>Fichiers</span><span class="tab-count" id="channel-files-count">0</span>
+          </button>
+          <button class="subnav-tab subnav-thread" id="thread-toggle" hidden>
+            <svg class="icon"><use href="#i-panel"></use></svg><span>Fil</span>
+          </button>
+          <div class="subnav-right">
+            <span class="subnav-hint"><svg class="icon"><use href="#i-lock"></use></svg>Visible par les membres</span>
+          </div>
+        </nav>
+
+        <div class="conversation-wrap" id="conversation-wrap">
+          <div class="chat-column">
+            <div class="messages-scroll" id="messages-scroll" tabindex="0">
+              <div class="messages-inner" id="messages-list"></div>
+              <div class="typing-line" id="typing-line" aria-live="polite"></div>
+            </div>
+
+            <div class="composer-wrap" id="composer-wrap">
+              <div class="attachment-tray" id="main-attachments" hidden></div>
+              <div class="composer" id="main-composer">
+                <textarea id="message-input" rows="1" maxlength="8000" placeholder="Message dans #projet-orion" aria-label="Votre message"></textarea>
+                <div class="composer-bar">
+                  <div class="composer-tools">
+                    <button class="tool-btn" id="attach-main" aria-label="Joindre un fichier" data-tooltip="Joindre un fichier">
+                      <svg class="icon"><use href="#i-paperclip"></use></svg>
+                    </button>
+                    <button class="tool-btn" id="emoji-main" aria-label="Ajouter un emoji" data-tooltip="Emoji">
+                      <svg class="icon"><use href="#i-smile"></use></svg>
+                    </button>
+                    <button class="tool-btn" id="mention-main" aria-label="Mentionner quelqu’un" data-tooltip="Mentionner">
+                      <svg class="icon"><use href="#i-at"></use></svg>
+                    </button>
+                    <span class="tool-divider"></span>
+                    <span class="composer-hint">Entrée pour envoyer · Maj + Entrée pour revenir à la ligne</span>
+                  </div>
+                  <button class="send-btn" id="send-main" aria-label="Envoyer le message" disabled>
+                    <svg class="icon"><use href="#i-send"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="drop-overlay" id="drop-overlay"><svg class="icon"><use href="#i-upload"></use></svg><strong>Déposez vos fichiers ici</strong><span>Jusqu’à 5 fichiers · 10 Mo par fichier</span></div>
+            </div>
+            <input type="file" id="file-main" multiple hidden />
+          </div>
+
+          <aside class="thread-panel" id="thread-panel" aria-label="Fil de discussion" aria-hidden="true">
+            <div class="thread-header">
+              <div>
+                <div class="eyebrow">Conversation ciblée</div>
+                <h2>Fil de discussion</h2>
+              </div>
+              <button class="icon-btn" id="close-thread" aria-label="Fermer le fil">
+                <svg class="icon"><use href="#i-x"></use></svg>
+              </button>
+            </div>
+            <div class="thread-scroll" id="thread-messages"></div>
+            <div class="thread-composer-wrap">
+              <div class="attachment-tray compact" id="thread-attachments" hidden></div>
+              <div class="composer thread-composer" id="thread-composer">
+                <textarea id="thread-input" rows="1" maxlength="8000" placeholder="Répondre dans le fil…" aria-label="Votre réponse dans le fil"></textarea>
+                <div class="composer-bar">
+                  <div class="composer-tools">
+                    <button class="tool-btn" id="attach-thread" aria-label="Joindre un fichier">
+                      <svg class="icon"><use href="#i-paperclip"></use></svg>
+                    </button>
+                    <button class="tool-btn" id="emoji-thread" aria-label="Ajouter un emoji">
+                      <svg class="icon"><use href="#i-smile"></use></svg>
+                    </button>
+                  </div>
+                  <button class="send-btn" id="send-thread" aria-label="Envoyer la réponse" disabled>
+                    <svg class="icon"><use href="#i-send"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <input type="file" id="file-thread" multiple hidden />
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="files-view" id="files-view" hidden aria-label="Fichiers de l’espace">
+        <header class="files-header">
+          <div>
+            <button class="back-link" id="files-back" hidden><svg class="icon"><use href="#i-arrow-left"></use></svg>Retour à la conversation</button>
+            <div class="eyebrow" id="files-eyebrow">Bibliothèque partagée</div>
+            <h1 id="files-title">Tous les fichiers</h1>
+            <p id="files-subtitle">Tous les documents, visuels et ressources partagés par l’équipe.</p>
+          </div>
+          <div class="files-header-actions">
+            <button class="btn ghost" id="files-upload-button"><svg class="icon"><use href="#i-upload"></use></svg>Partager un fichier</button>
+          </div>
+        </header>
+        <div class="files-stats" id="files-stats"></div>
+        <div class="files-toolbar">
+          <div class="files-search">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input type="search" id="files-search-input" placeholder="Rechercher un fichier…" aria-label="Rechercher un fichier" />
+          </div>
+          <div class="filter-group" id="type-filters">
+            <button class="filter-chip is-active" data-file-type="all">Tous</button>
+            <button class="filter-chip" data-file-type="image">Images</button>
+            <button class="filter-chip" data-file-type="pdf">PDF</button>
+            <button class="filter-chip" data-file-type="document">Documents</button>
+            <button class="filter-chip" data-file-type="sheet">Tableurs</button>
+          </div>
+          <label class="select-wrap">
+            <svg class="icon"><use href="#i-hash"></use></svg>
+            <select id="files-channel-filter" aria-label="Filtrer par canal">
+              <option value="all">Tous les canaux</option>
+            </select>
+            <svg class="icon select-chevron"><use href="#i-chevron"></use></svg>
+          </label>
+        </div>
+        <div class="files-content" id="files-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modale : créer un canal -->
+  <div class="modal-layer" id="channel-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="channel-modal"></div>
+    <section class="modal channel-modal" role="dialog" aria-modal="true" aria-labelledby="channel-modal-title">
+      <header class="modal-header">
+        <div class="modal-icon"><svg class="icon"><use href="#i-hash"></use></svg></div>
+        <div>
+          <h2 id="channel-modal-title">Créer un canal</h2>
+          <p>Un espace clair pour un projet, une équipe ou une idée.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="channel-modal" aria-label="Fermer">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <form id="channel-form" class="modal-body">
+        <label class="field">
+          <span class="field-label">Nom du canal</span>
+          <div class="input-prefix">
+            <span>#</span>
+            <input id="channel-name" name="name" type="text" maxlength="32" autocomplete="off" placeholder="veille-marche" required />
+          </div>
+          <span class="field-hint">En minuscules, sans espaces. Le nom peut être modifié plus tard.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Description <em>optionnelle</em></span>
+          <textarea id="channel-description" name="description" rows="3" maxlength="220" placeholder="À quoi sert ce canal ?"></textarea>
+        </label>
+        <label class="switch-row">
+          <span class="switch-copy">
+            <strong><svg class="icon"><use href="#i-lock"></use></svg>Canal privé</strong>
+            <small>Seules les personnes invitées peuvent le voir et le rejoindre.</small>
+          </span>
+          <input type="checkbox" id="channel-private" name="isPrivate" />
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+        <div class="modal-note"><svg class="icon"><use href="#i-sparkle"></use></svg><span>Vous serez ajouté·e automatiquement. Les fichiers partagés dans ce canal apparaîtront dans l’onglet Fichiers.</span></div>
+        <footer class="modal-footer">
+          <button type="button" class="btn ghost" data-close-modal="channel-modal">Annuler</button>
+          <button type="submit" class="btn primary" id="channel-submit">Créer le canal</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <!-- Modale : nouveau message direct -->
+  <div class="modal-layer" id="dm-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="dm-modal"></div>
+    <section class="modal dm-modal" role="dialog" aria-modal="true" aria-labelledby="dm-modal-title">
+      <header class="modal-header">
+        <div class="modal-icon"><svg class="icon"><use href="#i-messages"></use></svg></div>
+        <div>
+          <h2 id="dm-modal-title">Nouveau message direct</h2>
+          <p>Une conversation privée, juste entre vous.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="dm-modal" aria-label="Fermer">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="people-search"><svg class="icon"><use href="#i-search"></use></svg><input id="dm-search" type="search" placeholder="Rechercher un coéquipier…" aria-label="Rechercher un coéquipier" /></div>
+        <div class="people-list" id="dm-people"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modale : recherche globale -->
+  <div class="modal-layer" id="search-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="search-modal"></div>
+    <section class="modal search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <header class="search-modal-header">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <input id="search-input" type="search" placeholder="Rechercher des messages, canaux, fichiers…" aria-label="Rechercher dans tout l’espace" autocomplete="off" />
+        <kbd>Échap</kbd>
+      </header>
+      <h2 id="search-modal-title" class="sr-only">Recherche globale</h2>
+      <div class="search-results" id="search-results"></div>
+      <footer class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span class="search-brand"><svg class="icon"><use href="#i-sparkle"></use></svg>Recherche Bproo</span></footer>
+    </section>
+  </div>
+
+  <!-- Modale : aperçu de fichier -->
+  <div class="modal-layer" id="preview-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="preview-modal"></div>
+    <section class="modal preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+      <header class="preview-header">
+        <div class="preview-file-icon" id="preview-icon"><svg class="icon"><use href="#i-file"></use></svg></div>
+        <div class="preview-heading"><h2 id="preview-title">Fichier</h2><p id="preview-meta"></p></div>
+        <a class="btn ghost small" id="preview-download" download><svg class="icon"><use href="#i-download"></use></svg>Télécharger</a>
+        <button class="icon-btn" data-close-modal="preview-modal" aria-label="Fermer l’aperçu"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="preview-body" id="preview-body"></div>
+    </section>
+  </div>
+
+  <!-- Panneau éphémère : emoji -->
+  <div class="emoji-popover" id="emoji-popover" hidden>
+    <div class="emoji-grid" id="emoji-grid"></div>
+  </div>
+
+  <!-- Panneau éphémère : activité -->
+  <div class="popover-panel" id="activity-panel" hidden>
+    <header><div><div class="eyebrow">En un coup d’œil</div><h2>Activité</h2></div><button class="icon-btn" id="close-activity" aria-label="Fermer"><svg class="icon"><use href="#i-x"></use></svg></button></header>
+    <div class="activity-list" id="activity-list"></div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

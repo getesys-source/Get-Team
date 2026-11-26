@@ -1,0 +1,9 @@
+node_modules/
+data/store.json
+data/*.tmp
+uploads/*
+!uploads/.gitkeep
+docs/Notice-Bproo-Team.docx
+.DS_Store
+*.log
+.env

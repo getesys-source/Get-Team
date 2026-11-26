@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B16"/>
+      <stop offset="0.55" stop-color="#0C1222"/>
+      <stop offset="1" stop-color="#121129"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#A78BFA" stroke-opacity="0.055"/>
+    </pattern>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .label { font-size: 12px; letter-spacing: 3px; font-weight: 700; }
+      .small { font-size: 12px; fill: #8B93A9; }
+      .title { font-size: 92px; font-weight: 800; letter-spacing: -5px; fill: #F5F2FF; }
+      .sub { font-size: 20px; fill: #C4B5FD; letter-spacing: 0.4px; }
+      .meta { font-size: 12px; fill: #69728A; letter-spacing: 1.5px; }
+      .swatch-label { font-size: 11px; fill: #A6AEC2; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="930" cy="185" r="250" fill="url(#glow)" filter="url(#soft)"/>
+  <circle cx="1080" cy="620" r="200" fill="#4C1D95" opacity="0.22" filter="url(#soft)"/>
+
+  <g opacity="0.95">
+    <rect x="58" y="54" width="1084" height="1" fill="#A78BFA" fill-opacity="0.16"/>
+    <text x="58" y="92" class="label" fill="#C4B5FD">BPROO STUDIO  /  DIRECTION ARTISTIQUE</text>
+    <text x="1142" y="92" text-anchor="end" class="meta">ORION  /  2026</text>
+  </g>
+
+  <g>
+    <text x="58" y="280" class="title">ORION</text>
+    <text x="62" y="326" class="sub">Un espace de travail qui reste simple.</text>
+    <text x="62" y="362" class="small" fill="#8B93A9">Identité · produit · lancement</text>
+  </g>
+
+  <g transform="translate(790 230)">
+    <rect x="0" y="0" width="300" height="300" rx="64" fill="url(#violet)" opacity="0.16"/>
+    <rect x="24" y="24" width="252" height="252" rx="52" fill="#0B1020" stroke="#A78BFA" stroke-opacity="0.35"/>
+    <path d="M112 92h53c29 0 47 14 47 39 0 14-7 25-18 32 15 7 23 19 23 36 0 29-19 44-51 44h-54V92zm36 28v32h19c11 0 18-7 18-17s-7-15-18-15h-19zm0 59v34h22c11 0 18-7 18-17s-7-17-18-17h-22z" fill="#F5F2FF"/>
+    <circle cx="216" cy="96" r="13" fill="#C4B5FD"/>
+    <text x="150" y="276" text-anchor="middle" class="label" fill="#C4B5FD" font-size="10">BPROO MARK</text>
+  </g>
+
+  <g transform="translate(58 470)">
+    <text x="0" y="0" class="label" fill="#69728A">PALETTE FONDAMENTALE</text>
+    <g transform="translate(0 26)">
+      <rect width="132" height="86" rx="14" fill="#070B16" stroke="#A78BFA" stroke-opacity="0.16"/>
+      <rect y="86" width="132" height="0.5" fill="#A78BFA" opacity="0.2"/>
+      <text x="14" y="110" class="swatch-label">BLEU NUIT</text>
+      <text x="14" y="128" class="meta">#070B16</text>
+    </g>
+    <g transform="translate(146 26)">
+      <rect width="132" height="86" rx="14" fill="#0D1424" stroke="#A78BFA" stroke-opacity="0.16"/>
+      <text x="14" y="110" class="swatch-label">SURFACE</text>
+      <text x="14" y="128" class="meta">#0D1424</text>
+    </g>
+    <g transform="translate(292 26)">
+      <rect width="132" height="86" rx="14" fill="#8B5CF6"/>
+      <text x="14" y="110" class="swatch-label" fill="#F5F2FF">VIOLET BPROO</text>
+      <text x="14" y="128" class="meta" fill="#EDE9FE">#8B5CF6</text>
+    </g>
+    <g transform="translate(438 26)">
+      <rect width="132" height="86" rx="14" fill="#C4B5FD"/>
+      <text x="14" y="110" class="swatch-label" fill="#1D1633">LILAS</text>
+      <text x="14" y="128" class="meta" fill="#3B2D63">#C4B5FD</text>
+    </g>
+    <g transform="translate(584 26)">
+      <rect width="132" height="86" rx="14" fill="#F472B6"/>
+      <text x="14" y="110" class="swatch-label" fill="#2A0B19">ACCENT CHAUD</text>
+      <text x="14" y="128" class="meta" fill="#4A1730">#F472B6</text>
+    </g>
+    <g transform="translate(730 26)">
+      <rect width="132" height="86" rx="14" fill="#34D399"/>
+      <text x="14" y="110" class="swatch-label" fill="#06281E">SUCCÈS</text>
+      <text x="14" y="128" class="meta" fill="#0E4938">#34D399</text>
+    </g>
+  </g>
+
+  <g transform="translate(58 700)">
+    <line x1="0" y1="0" x2="1084" y2="0" stroke="#A78BFA" stroke-opacity="0.16"/>
+    <text x="0" y="34" class="meta">MOTS-CLÉS  ·  CLAIR  ·  CHALEUREUX  ·  PRÉCIS  ·  HUMAIN</text>
+    <text x="1084" y="34" text-anchor="end" class="meta">MOODBOARD 01  /  BPROO TEAM</text>
+  </g>
+
+  <g opacity="0.5">
+    <circle cx="852" cy="598" r="2" fill="#C4B5FD"/>
+    <circle cx="900" cy="626" r="2" fill="#C4B5FD"/>
+    <circle cx="950" cy="590" r="2" fill="#C4B5FD"/>
+    <path d="M852 598 L900 626 L950 590" stroke="#C4B5FD" stroke-width="1" fill="none" stroke-opacity="0.25"/>
+  </g>
+</svg>
