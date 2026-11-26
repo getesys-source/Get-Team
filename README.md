@@ -9,17 +9,20 @@ interface pensée pour rester simple.
 
 ## Lancer l’application
 
+Depuis un clone du dépôt :
+
 ```bash
-cd bproo-team
+git clone https://github.com/getesys-source/Get-Team.git
+cd Get-Team
 npm install
 npm start
 ```
 
 Puis ouvrir **http://127.0.0.1:4173**.
 
-Les dépendances `express` et `socket.io` sont déjà disponibles dans le
-`node_modules` du workspace courant ; `npm install` sert surtout à rendre le
-dossier autonome.
+Dans le workspace de développement actuel, le projet se trouve dans le dossier
+`bproo-team`. Node.js 18 ou supérieur est requis ; les dépendances sont Express 5
+et Socket.IO 4.
 
 ## Notice d’utilisation
 
